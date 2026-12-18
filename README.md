@@ -227,9 +227,9 @@ Apply manifests using:
 kubectl apply -f k8s/
 
 ## Application URLs
-- Frontend: http://localhost:30080
-- Prometheus: http://localhost:30090
-- Grafana: http://localhost:30091
+- Frontend: http://localhost:30095
+- Prometheus: http://localhost:30092
+- Grafana: http://localhost:30094
 
 ## Grafana Login
 Username: admin
@@ -252,3 +252,68 @@ Food Ordering - High HTTP Latency
 Condition: P95 latency greater than 1 second.
 Pending period: 2 minutes.
 Evaluation interval: 1 minute.
+
+## Final Deployment and Monitoring Instructions
+
+### Prerequisites
+- Docker Desktop with Kubernetes enabled
+- kubectl
+- Docker Hub account
+
+### Build and Push Backend Image
+The backend JAR is generated using Maven:
+cd backend
+mvn clean package -DskipTests
+cd ..
+docker build -t 183sidd2005/food-backend:v2 ./backend
+docker push 183sidd2005/food-backend:v2
+
+### Build and Push Frontend Image
+docker build -t 183sidd2005/food-frontend:v1 ./frontend
+docker push 183sidd2005/food-frontend:v1
+
+### Deploy Kubernetes Resources
+kubectl apply -f k8s/
+
+### Monitoring Resources
+kubectl get pods,svc,pvc -n food-ordering
+
+### Port Forwarding
+Run each command in a separate terminal:
+kubectl port-forward -n food-ordering svc/frontend 30095:80
+kubectl port-forward -n food-ordering svc/prometheus 30092:9090
+kubectl port-forward -n food-ordering svc/grafana 30094:3000
+
+### Access URLs
+- Frontend: http://localhost:30095
+- Prometheus: http://localhost:30092
+- Grafana: http://localhost:30094
+
+### Prometheus Metrics
+http://localhost:30095/actuator/prometheus
+
+### PromQL Queries
+See monitoring/promql-queries.md for request rate, P95 latency, and HTTP 5xx queries.
+
+### Grafana
+Dashboard: Food Ordering Application Performance
+
+Panels:
+1. HTTP Request Rate
+2. 95th Percentile HTTP Response Latency
+3. HTTP 5xx Response Rate
+4. Backend Availability
+
+Alert:
+- Name: Food Ordering - High HTTP Latency
+- Condition: P95 latency above 1 second
+- Pending period: 2 minutes
+- Evaluation interval: 1 minute
+- Minimum traffic condition included.
+
+### Evidence
+Store deployment, frontend order, Prometheus target, PromQL, Grafana dashboard and alert screenshots in the screenshots/ directory.
+
+### Docker Hub Images
+- https://hub.docker.com/r/183sidd2005/food-backend
+- https://hub.docker.com/r/183sidd2005/food-frontend
