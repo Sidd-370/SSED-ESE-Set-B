@@ -208,6 +208,7 @@ Create one Grafana alert rule:
 
 ---
 
+master
 ## Examiner Notes
 
 1. Students may use `kube-prometheus-stack` or manually deployed Prometheus and Grafana.
@@ -317,3 +318,5 @@ Store deployment, frontend order, Prometheus target, PromQL, Grafana dashboard a
 ### Docker Hub Images
 - https://hub.docker.com/r/183sidd2005/food-backend
 - https://hub.docker.com/r/183sidd2005/food-frontend
+
+master
