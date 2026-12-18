@@ -217,3 +217,38 @@ Create one Grafana alert rule:
 5. HPA is not required in this Set B paper.
 6. Use the cluster's default StorageClass for PVC provisioning where available. If dynamic provisioning is unavailable, assess the PVC manifest and documented storage limitation fairly.
 7. Award marks for working, verifiable configurations rather than the mere presence of YAML files.
+
+## Docker Images
+- Backend: https://hub.docker.com/r/183sidd2005/food-backend
+- Frontend: https://hub.docker.com/r/183sidd2005/food-frontend
+
+## Kubernetes Deployment
+Apply manifests using:
+kubectl apply -f k8s/
+
+## Application URLs
+- Frontend: http://localhost:30080
+- Prometheus: http://localhost:30090
+- Grafana: http://localhost:30091
+
+## Grafana Login
+Username: admin
+Password: admin123
+
+## Prometheus Metrics
+/actuator/prometheus
+
+## Grafana Dashboard
+Food Ordering Application Performance
+
+Panels:
+1. HTTP Request Rate
+2. 95th Percentile HTTP Response Latency
+3. HTTP 5xx Response Rate
+4. Backend Availability
+
+## Grafana Alert
+Food Ordering - High HTTP Latency
+Condition: P95 latency greater than 1 second.
+Pending period: 2 minutes.
+Evaluation interval: 1 minute.
